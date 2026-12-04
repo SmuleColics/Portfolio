@@ -4,6 +4,7 @@ import awegreenShot from './assets/projects/awegreen.webp';
 import garaheShot from './assets/projects/garahe.webp';
 import cinevaultShot from './assets/projects/cinevault.webp';
 import ihiveShot from './assets/projects/ihive.webp';
+import robloxShot from './assets/projects/roblox.webp';
 import presentation from './assets/photos/system-presentation.webp';
 import presentationSm from './assets/photos/system-presentation-sm.webp';
 import ladder from './assets/photos/cctv-ladder-install.webp';
@@ -83,6 +84,18 @@ const projectList = [
     liveUrl: 'https://cinevaultph.rf.gd/LANDING-PAGE/LandingPageMovie.php',
   },
   {
+    title: '1BSF Roblox Dev Team, Task Management System',
+    description: 'Task management system for a Roblox development team, where admins assign work and members track their progress in one place.',
+    highlights: [
+      'Admin and member accounts, with tasks assigned, tracked and updated by the team.',
+      'Email notices for new tasks through Gmail, and live updates through Pusher.',
+      'Deployed on Vercel with a TiDB Cloud database and Cloudflare R2 for profile pictures.',
+    ],
+    tags: ['Laravel 12', 'React', 'Inertia.js', 'TypeScript', 'Tailwind CSS', 'MySQL', 'Vercel'],
+    image: robloxShot,
+    liveUrl: 'https://1bsf-roblox-dev-team.vercel.app',
+  },
+  {
     title: 'iHive, Forum Website',
     description: 'Forum front-end with trending topics, thread listings and jQuery-powered interactions in a responsive Bootstrap layout.',
     highlights: [
@@ -96,7 +109,7 @@ const projectList = [
 ];
 
 // Display order. The first three are shown under Featured Projects on the Dashboard.
-const projectOrder = ['Online Assessment', 'CineVault', 'Garahe', 'iHive'];
+const projectOrder = ['Online Assessment', 'CineVault', 'Garahe', '1BSF', 'iHive'];
 // A name that matches no project is skipped instead of breaking the page.
 export const projects = projectOrder
   .map((start) => {
