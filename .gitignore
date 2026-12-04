@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.vercel/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.claude/settings.local.json
+# Screenshot of a Claude session sidebar, not part of the site
+source-images/sidebar-reference.png
+
+# Raw original photos (may hold camera location data); the site uses the optimized copies in src/assets
+source-images/
+.claude/
