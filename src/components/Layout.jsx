@@ -64,10 +64,13 @@ function ProfileFooter({ collapsed = false }) {
     <div className={`mt-auto flex items-center gap-3 border-t border-border ${collapsed ? 'justify-center p-2' : 'p-4'}`}>
       <Avatar size={40} />
       {!collapsed && (
-        <div className="min-w-0">
-          <p className="truncate text-sm font-medium text-foreground">{profile.name}</p>
-          <p className="truncate text-xs text-muted-foreground">{profile.role}</p>
-        </div>
+        // The role is cut off at sidebar width, so hovering shows it in full.
+        <Tooltip label={profile.role} side="top" className="min-w-0 flex-1">
+          <div className="min-w-0">
+            <p className="truncate text-sm font-medium text-foreground">{profile.name}</p>
+            <p className="truncate text-xs text-muted-foreground">{profile.role}</p>
+          </div>
+        </Tooltip>
       )}
     </div>
   );
@@ -192,7 +195,10 @@ export default function Layout() {
           </div>
         </header>
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 lg:px-8">
-          <Outlet />
+          {/* Keyed by page so each page change gets a short fade in */}
+          <div key={pathname} className="animate-page-in motion-reduce:animate-none">
+            <Outlet />
+          </div>
         </main>
         <footer className="border-t border-border py-4 text-center text-xs text-muted-foreground">
           © {new Date().getFullYear()} {profile.name}

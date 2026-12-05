@@ -151,13 +151,14 @@ function useModalBehavior(onClose) {
   }, [onClose]);
 }
 
-export function ProjectThumb({ project, className = 'mb-3' }) {
+// framed = false drops the border and rounding, for when a wrapper draws the frame instead.
+export function ProjectThumb({ project, className = 'mb-3', framed = true }) {
   return (
     <img
       src={project.image}
       alt={`Screenshot of ${project.title}`}
       loading="lazy"
-      className={`aspect-video w-full rounded-lg border border-border bg-muted object-cover object-top ${className}`}
+      className={`aspect-video w-full bg-muted object-cover object-top ${framed ? 'rounded-lg border border-border' : ''} ${className}`}
     />
   );
 }
@@ -170,8 +171,15 @@ export function ProjectThumb({ project, className = 'mb-3' }) {
 export function ProjectCard({ project, onOpen, featured = false }) {
   const HeadingTag = featured ? 'h3' : 'h2';
   return (
-    <article className="relative flex cursor-pointer flex-col rounded-xl border border-border bg-card p-4 shadow-sm transition-[box-shadow,border-color] duration-200 hover:border-primary/40 hover:shadow-md has-[button:focus-visible]:ring-2 has-[button:focus-visible]:ring-ring has-[button:focus-visible]:ring-offset-2 has-[button:focus-visible]:ring-offset-background">
-      <ProjectThumb project={project} />
+    <article className="group/card relative flex cursor-pointer flex-col rounded-xl border border-border bg-card p-4 shadow-sm transition-[box-shadow,border-color,translate] duration-200 ease-out hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md motion-reduce:transition-[box-shadow,border-color] motion-reduce:hover:translate-y-0 has-[button:focus-visible]:ring-2 has-[button:focus-visible]:ring-ring has-[button:focus-visible]:ring-offset-2 has-[button:focus-visible]:ring-offset-background">
+      {/* The screenshot zooms slightly inside its frame on hover */}
+      <div className="mb-3 overflow-hidden rounded-lg border border-border">
+        <ProjectThumb
+          project={project}
+          framed={false}
+          className="transition-transform duration-300 ease-out group-hover/card:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover/card:scale-100"
+        />
+      </div>
       <HeadingTag className="font-medium text-foreground">{project.title}</HeadingTag>
       <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{project.description}</p>
       <div className="mt-3 flex flex-wrap gap-1.5">
