@@ -123,9 +123,10 @@ export default function Layout() {
         <div className={`flex-1 py-4 ${collapsed ? '' : 'overflow-y-auto'}`}>
           <Nav collapsed={collapsed} />
         </div>
-        {/* Own wrapper for the position: Tooltip is position: relative, which would cancel "absolute"
+        {/* Centred on the corner where the sidebar edge meets the header line (header h-16 = 64px, button 24px).
+            Own wrapper for the position: Tooltip is position: relative, which would cancel "absolute"
             and drop the toggle to the bottom of the sidebar (off screen once collapsed). */}
-        <div className="absolute top-20 -right-3 z-10">
+        <div className="absolute top-[52px] -right-3 z-10">
           <Tooltip label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} side="right">
             <button
               type="button"
