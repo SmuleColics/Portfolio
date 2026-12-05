@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { Briefcase, ExternalLink, Mail, X } from 'lucide-react';
 import { profile, socials } from '../data.js';
 
@@ -199,9 +200,13 @@ export function ProjectCard({ project, onOpen, featured = false }) {
   );
 }
 
+/*
+ * Dialogs render straight into <body> through a portal. Inside the page they would sit in the page's
+ * fade-in layer, which traps them under the header and sidebar and can shift their position.
+ */
 export function ProjectModal({ project, onClose }) {
   useModalBehavior(onClose);
-  return (
+  return createPortal(
     <div className="fixed inset-0 z-50">
       <div className="absolute inset-0 bg-foreground/40" aria-hidden="true" onClick={onClose} />
       <div
@@ -239,13 +244,14 @@ export function ProjectModal({ project, onClose }) {
           </a>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 
 export function PhotoModal({ photo, onClose }) {
   useModalBehavior(onClose);
-  return (
+  return createPortal(
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-foreground/60" aria-hidden="true" onClick={onClose} />
       <div role="dialog" aria-modal="true" aria-label={photo.caption} className="relative w-full max-w-3xl rounded-2xl border border-border bg-card p-3 shadow-lg">
@@ -257,9 +263,11 @@ export function PhotoModal({ photo, onClose }) {
             </button>
           </Tooltip>
         </div>
-        <img src={photo.src} alt={photo.alt ?? photo.caption} className="max-h-[75vh] w-full rounded-lg object-contain bg-muted" />
+        {/* Leaves room for the caption and padding so the whole dialog fits on short screens */}
+        <img src={photo.src} alt={photo.alt ?? photo.caption} className="max-h-[min(75vh,calc(100dvh-8rem))] w-full rounded-lg object-contain bg-muted" />
         <p className="px-1 pt-2 pb-1 text-sm text-muted-foreground">{photo.caption}</p>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

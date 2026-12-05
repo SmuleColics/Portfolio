@@ -213,7 +213,7 @@ export const gallery = [
   { src: ladder, thumb: ladderSm, caption: 'CCTV camera installation on a ladder with the A We Green team' },
   { src: poleBinan, thumb: poleBinanSm, caption: 'Pole cabling work, LIIP Avenue, Biñan, Laguna, October 29, 2025' },
   { src: presentation, thumb: presentationSm, caption: 'Presenting the A We Green Enterprise system at the company office' },
-  { src: splicer, thumb: splicerSm, caption: 'Using a fiber optic fusion splicing machine' },
+  { src: splicer, thumb: splicerSm, caption: 'Using a fiber optic fusion splicing machine', stretch: true },
   { src: poleFiber, thumb: poleFiberSm, caption: "Working on a utility pole's fiber and cable lines" },
   // Last on purpose: in the 3-column desktop masonry it fills the gap under the pole photo.
   {
