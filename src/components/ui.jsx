@@ -249,11 +249,14 @@ export function PhotoModal({ photo, onClose }) {
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-foreground/60" aria-hidden="true" onClick={onClose} />
       <div role="dialog" aria-modal="true" aria-label={photo.caption} className="relative w-full max-w-3xl rounded-2xl border border-border bg-card p-3 shadow-lg">
-        <Tooltip label="Close" side="left" className="absolute -top-3 -right-3 z-10">
-          <button type="button" aria-label="Close photo" onClick={onClose} className="flex size-9 items-center justify-center rounded-full border border-border bg-card text-foreground shadow-sm hover:bg-accent">
-            <X className="size-4.5" />
-          </button>
-        </Tooltip>
+        {/* Position lives on a wrapper, since Tooltip's own position: relative would cancel "absolute" */}
+        <div className="absolute -top-3 -right-3 z-10">
+          <Tooltip label="Close" side="left">
+            <button type="button" aria-label="Close photo" onClick={onClose} className="flex size-9 items-center justify-center rounded-full border border-border bg-card text-foreground shadow-sm hover:bg-accent">
+              <X className="size-4.5" />
+            </button>
+          </Tooltip>
+        </div>
         <img src={photo.src} alt={photo.alt ?? photo.caption} className="max-h-[75vh] w-full rounded-lg object-contain bg-muted" />
         <p className="px-1 pt-2 pb-1 text-sm text-muted-foreground">{photo.caption}</p>
       </div>

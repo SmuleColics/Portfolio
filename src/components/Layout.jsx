@@ -123,16 +123,20 @@ export default function Layout() {
         <div className={`flex-1 py-4 ${collapsed ? '' : 'overflow-y-auto'}`}>
           <Nav collapsed={collapsed} />
         </div>
-        <Tooltip label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} side="right" className="absolute top-20 -right-3 z-10">
-          <button
-            type="button"
-            aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-            onClick={() => setCollapsed((v) => !v)}
-            className="flex size-6 items-center justify-center rounded-full border border-border bg-card text-muted-foreground shadow-sm transition-colors duration-150 hover:bg-accent hover:text-accent-foreground"
-          >
-            {collapsed ? <PanelLeftOpen className="size-3.5" /> : <PanelLeftClose className="size-3.5" />}
-          </button>
-        </Tooltip>
+        {/* Own wrapper for the position: Tooltip is position: relative, which would cancel "absolute"
+            and drop the toggle to the bottom of the sidebar (off screen once collapsed). */}
+        <div className="absolute top-20 -right-3 z-10">
+          <Tooltip label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} side="right">
+            <button
+              type="button"
+              aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+              onClick={() => setCollapsed((v) => !v)}
+              className="flex size-6 items-center justify-center rounded-full border border-border bg-card text-muted-foreground shadow-sm transition-colors duration-150 hover:bg-accent hover:text-accent-foreground"
+            >
+              {collapsed ? <PanelLeftOpen className="size-3.5" /> : <PanelLeftClose className="size-3.5" />}
+            </button>
+          </Tooltip>
+        </div>
         <ProfileFooter collapsed={collapsed} />
       </aside>
 
